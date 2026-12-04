@@ -3,6 +3,7 @@
 #include "timer_logic.h"
 #include "storage.h"
 #include "lcd_menu.h"
+#include "web_dashboard.h"
 
 enum SystemState {
   STATE_IDLE = 0,
@@ -30,12 +31,30 @@ void setup() {
   timerInit();
   storageInit();
   lcdInit();
+  webDashboardInit();
+  wdtInit();
 
   Serial.println("=== SMART FEEDBACK KIOSK READY ===");
   printStatsToSerial();
 }
 
 void loop() {
+  wdtFeed();
+  webDashboardUpdate();
+
+  // === PHAN MOI THEM: Test reboot ('r') va gia lap treo mach ('f') ===
+  if (Serial.available()) {
+    char cmd = Serial.read();
+    if (cmd == 'r' || cmd == 'R') {
+      Serial.println("[TEST] Dang khoi dong lai ESP32...");
+      ESP.restart();
+    } else if (cmd == 'f' || cmd == 'F') {
+      Serial.println("[TEST] Gia lap treo firmware! Cho Watchdog tu khoi dong lai sau 5s...");
+      while (true) {} // Vong lap vo han khong goi wdtFeed()
+    }
+  }
+  // ===================================================================
+
   timerUpdate();
   ButtonEvent evt = buttonsUpdate();
 

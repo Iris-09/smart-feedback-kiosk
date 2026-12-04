@@ -1,5 +1,7 @@
 #include "timer_logic.h"
 #include "config.h"
+#include <esp_task_wdt.h>
+#include <esp_idf_version.h>
 
 static bool cooldownActive = false;
 static unsigned long cooldownStart = 0;
@@ -65,4 +67,25 @@ void timerResetAdminTimeout() {
 
 bool timerIsAdminTimeout() {
   return (millis() - adminLastActivity >= ADMIN_TIMEOUT_MS);
+}
+
+void wdtInit() {
+#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(5, 0, 0)
+  esp_task_wdt_config_t wdtConfig;
+  wdtConfig.timeout_ms = WDT_TIMEOUT_SEC * 1000;
+  wdtConfig.idle_core_mask = 0;
+  wdtConfig.trigger_panic = true;
+  if (esp_task_wdt_reconfigure(&wdtConfig) != ESP_OK) {
+    esp_task_wdt_init(&wdtConfig);
+  }
+  esp_task_wdt_add(NULL);
+#else
+  esp_task_wdt_init(WDT_TIMEOUT_SEC, true);
+  esp_task_wdt_add(NULL);
+#endif
+  Serial.println("[WDT] Da bat Hardware Watchdog (5s)");
+}
+
+void wdtFeed() {
+  esp_task_wdt_reset();
 }
