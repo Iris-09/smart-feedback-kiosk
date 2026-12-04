@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "author": "Smart Feedback Kiosk",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -166.4,
+      "left": -32.8,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_good",
+      "top": 121.4,
+      "left": -153.6,
+      "attrs": { "color": "green", "label": "TOT" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_ok",
+      "top": 121.4,
+      "left": -67.2,
+      "attrs": { "color": "yellow", "label": "KHA" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_bad",
+      "top": 121.4,
+      "left": 19.2,
+      "attrs": { "color": "red", "label": "TE" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 108,
+      "left": 145.8,
+      "attrs": { "volume": "0.3" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "lcd1:GND", "esp:GND.2", "black", [ "h-19.2", "v134.4" ] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-28.8", "v307.2", "h57.6" ] ],
+    [ "lcd1:SDA", "esp:21", "blue", [ "h-9.6", "v76.8", "h182.4", "v144" ] ],
+    [ "lcd1:SCL", "esp:22", "cyan", [ "h-9.6", "v67.2", "h192", "v124.8" ] ],
+    [ "btn_good:1.l", "esp:25", "green", [ "h-19.2", "v-38.4", "h134.4" ] ],
+    [ "btn_good:2.l", "esp:GND.1", "black", [ "h-19.2", "v48", "h153.6" ] ],
+    [ "btn_ok:1.l", "esp:26", "gold", [ "h-9.6", "v-28.8", "h67.2" ] ],
+    [ "btn_ok:2.l", "esp:GND.1", "black", [ "h-9.6", "v38.4", "h76.8" ] ],
+    [ "btn_bad:1.l", "esp:27", "red", [ "h-9.6", "v-19.2", "h-19.2" ] ],
+    [ "btn_bad:2.l", "esp:GND.1", "black", [ "h-9.6", "v28.8", "h-9.6" ] ],
+    [ "bz1:2", "esp:14", "orange", [ "v19.2", "h-192", "v-48" ] ],
+    [ "bz1:1", "esp:GND.1", "black", [ "v28.8", "h-172.8" ] ]
+  ],
+  "dependencies": {}
+}
