@@ -22,4 +22,11 @@
 #define ADMIN_TIMEOUT_MS    15000
 #define BUZZER_BEEP_MS      150
 
+// Cau hinh Wi-Fi AP noi bo (Web Dashboard)
+#define AP_SSID            "Kiosk_Admin"
+#define AP_PASSWORD        "12345678"
+
+// Nguong Hardware Watchdog Timer (giay)
+#define WDT_TIMEOUT_SEC    5
+
 #endif

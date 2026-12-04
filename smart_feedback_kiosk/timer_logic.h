@@ -14,4 +14,7 @@ void timerStartBuzzer(unsigned long durationMs);
 void timerResetAdminTimeout();
 bool timerIsAdminTimeout();
 
+void wdtInit();
+void wdtFeed();
+
 #endif
