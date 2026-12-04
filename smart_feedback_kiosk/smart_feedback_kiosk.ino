@@ -3,6 +3,7 @@
 #include "timer_logic.h"
 #include "storage.h"
 #include "lcd_menu.h"
+#include "web_dashboard.h"
 
 enum SystemState {
   STATE_IDLE = 0,
@@ -30,6 +31,7 @@ void setup() {
   timerInit();
   storageInit();
   lcdInit();
+  webDashboardInit();
   wdtInit();
 
   Serial.println("=== SMART FEEDBACK KIOSK READY ===");
@@ -38,6 +40,7 @@ void setup() {
 
 void loop() {
   wdtFeed();
+  webDashboardUpdate();
 
   // === PHAN MOI THEM: Test reboot ('r') va gia lap treo mach ('f') ===
   if (Serial.available()) {
